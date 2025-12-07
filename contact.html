@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bog‘lanish</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Animatsiya (fade-in) */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade {
+      animation: fadeIn 0.7s ease-in-out;
+    }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-pink-200 to-red-200 min-h-screen">
+
+  <div class="text-center py-10">
+    <h1 class="text-4xl font-bold text-red-700 mb-6">📞 Bog‘lanish</h1>
+
+    <p class="text-lg text-gray-700 w-3/4 mx-auto mb-6">
+      Savol va takliflar bo‘lsa biz bilan bog‘lanishingiz mumkin.
+    </p>
+
+    <!-- FORM -->
+    <form id="contactForm" class="w-2/3 mx-auto bg-white p-6 rounded-xl shadow-xl">
+      <input id="name" type="text" placeholder="Ismingiz"
+             class="w-full mb-4 px-4 py-2 border rounded-lg">
+
+      <input id="email" type="email" placeholder="Email"
+             class="w-full mb-4 px-4 py-2 border rounded-lg">
+
+      <textarea id="message" placeholder="Xabar..."
+                class="w-full mb-4 px-4 py-2 border rounded-lg"></textarea>
+
+      <button type="button" id="sendBtn"
+              class="px-6 py-3 bg-red-600 text-white rounded-xl hover:bg-red-700 transition w-full">
+        Yuborish
+      </button>
+    </form>
+
+    <!-- Xabar chiqadigan joy -->
+    <div id="resultBox" class="mt-8 w-2/3 mx-auto"></div>
+
+    <!-- Navigatsiya -->
+    <div class="mt-10">
+      <a href="index.html"
+         class="px-6 py-3 bg-purple-600 text-white rounded-xl shadow-lg hover:bg-purple-700 transition">
+        Tibbiyot Sahifasi
+      </a>
+
+      <a href="shop.html"
+         class="px-6 py-3 bg-yellow-500 text-white rounded-xl shadow-lg hover:bg-yellow-600 transition ml-4">
+        Savdo Sahifasi
+      </a>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    document.getElementById("sendBtn").addEventListener("click", function() {
+        
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let message = document.getElementById("message").value;
+
+        if(name === "" || email === "" || message === "") {
+            alert("Iltimos, barcha maydonlarni to‘ldiring!");
+            return;
+        }
+
+        // Xabarni saytning o'zida chiqarish
+        let result = `
+          <div class="bg-green-100 border border-green-400 text-green-700 px-6 py-4 rounded-xl shadow fade">
+            <h2 class="text-xl font-bold mb-2">Xabar yuborildi!</h2>
+            <p><strong>Ism:</strong> ${name}</p>
+            <p><strong>Email:</strong> ${email}</p>
+            <p><strong>Xabar:</strong> ${message}</p>
+          </div>
+        `;
+
+        document.getElementById("resultBox").innerHTML = result;
+
+        // Formani tozalash
+        document.getElementById("contactForm").reset();
+    });
+  </script>
+
+</body>
+</html>
+
